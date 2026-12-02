@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>مقياس تايلور للقلق الصريح | أخصائي التخاطب عمرو الجمل</title>
+
+    <!-- Arabic Typography: Cairo & Tajawal with system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS & 100% STATIC CALM MEDICAL PALETTE
+           (Zero @keyframes, zero animations, zero distracting motion)
+           ========================================================= */
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --border-soft: #E2E8F0;
+            --border-strong: #CBD5E1;
+
+            --primary: #0F4C5C;
+            --primary-dark: #0A3743;
+            --primary-light: #EBF4F6;
+            --primary-border: #C4DFE6;
+
+            --accent-gold: #B45309;
+            --accent-gold-bg: #FFFBEB;
+            --accent-gold-border: #FDE68A;
+
+            --text-main: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+
+            /* 5-Tier Anxiety Semantic Palette */
+            --tier-1: #0D9488;
+            --tier-1-bg: #F0FDFA;
+            --tier-2: #16A34A;
+            --tier-2-bg: #F0FDF4;
+            --tier-3: #D97706;
+            --tier-3-bg: #FFFBEB;
+            --tier-4: #EA580C;
+            --tier-4-bg: #FFF7ED;
+            --tier-5: #DC2626;
+            --tier-5-bg: #FEF2F2;
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: var(--safe-bottom);
+        }
+
+        /* Prevent iOS Safari zoom on focus */
+        input, select, textarea {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        /* =========================================================
+           2. SMART OPENING GATE («صلِّ على محمد وآل محمد»)
+           ========================================================= */
+        .gate-screen {
+            flex: 1;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 28px 16px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .gate-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 28px 22px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .gate-top-pill {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 99px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .salawat-frame {
+            background: #F8FBFC;
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 24px 18px;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .salawat-inner-border {
+            border: 1px dashed var(--primary-border);
+            border-radius: 12px;
+            padding: 18px 14px;
+            background: #FFFFFF;
+        }
+
+        .salawat-main {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .salawat-sub {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-body);
+            line-height: 1.7;
+        }
+
+        .salawat-counter-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .salawat-btn {
+            min-height: 48px;
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: var(--accent-gold-bg);
+            border: 1.5px solid #F59E0B;
+            color: #92400E;
+            font-size: 15px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .salawat-count-box {
+            min-height: 48px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-body);
+        }
+
+        .salawat-count-num {
+            background: var(--primary);
+            color: #FFFFFF;
+            padding: 2px 10px;
+            border-radius: 99px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .calm-tip-box {
+            background: #F0FDFA;
+            border: 1px solid #CCFBF1;
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin-bottom: 22px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #115E59;
+            line-height: 1.7;
+        }
+
+        .gate-enter-btn {
+            width: 100%;
+            min-height: 52px;
+            padding: 13px 20px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 15.5px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .gate-secondary-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .designer-credit-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        /* =========================================================
+           3. STICKY HEADER & FIXED 3-STEP STEPPER
+           ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-soft);
+            padding-top: var(--safe-top);
+            width: 100%;
+        }
+
+        .header-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .brand-designer {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .saved-trigger {
+            min-height: 42px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .saved-badge {
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 99px;
+        }
+
+        .stepper-bar {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-soft);
+            width: 100%;
+        }
+
+        .stepper-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 8px 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .step-btn {
+            min-height: 44px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+        }
+
+        .step-btn.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+            font-weight: 800;
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--border-soft);
+            color: var(--text-body);
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-btn.active .step-num {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* =========================================================
+           4. LAYOUT, CARDS, BUTTONS & TABLES
+           ========================================================= */
+        .app-main {
+            flex: 1;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+        }
+
+        .stack-lg {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .stack-md {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--primary);
+            padding-right: 10px;
+            border-right: 4px solid var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .sub-note {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid transparent;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-outline {
+            background: #FFFFFF;
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+
+        .btn-soft {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-color: var(--border-soft);
+        }
+
+        .btn-danger-outline {
+            background: #FFFFFF;
+            color: var(--tier-5);
+            border-color: #FECACA;
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .actions-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .clinical-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .clinical-table th,
+        .clinical-table td {
+            padding: 9px 10px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .clinical-table th {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .text-right {
+            text-align: right !important;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        /* =========================================================
+           5. STEP 1: DEFINITION, FORM & AGE WARNING
+           ========================================================= */
+        .info-panel {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .info-panel h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .info-panel .author-sub {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .info-panel p {
+            font-size: 13.5px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .info-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-body);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            color: var(--text-main);
+            font-weight: 600;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            line-height: 1.7;
+            padding: 12px 14px;
+        }
+
+        .gender-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .gender-btn {
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-body);
+        }
+
+        .gender-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .age-warning {
+            margin-top: 6px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--tier-3-bg);
+            border: 1px solid #FCD34D;
+            color: #92400E;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           6. STEP 2: 50 ITEMS (FOCUS MODE & FULL LIST MODE)
+           ========================================================= */
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-subtle);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 10px 0 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 99px;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            gap: 4px;
+        }
+
+        .mode-tab {
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .mode-tab.active {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .index-toggle-btn {
+            min-height: 36px;
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-strong);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-body);
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .index-btn {
+            height: 34px;
+            border-radius: 7px;
+            border: 1px solid var(--border-soft);
+            background: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-body);
+        }
+
+        .index-btn.answered {
+            background: #F0FDFA;
+            border-color: #99F6E4;
+            color: #0F766E;
+        }
+
+        .index-btn.current {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .focus-card {
+            padding: 26px 20px;
+            text-align: center;
+        }
+
+        .focus-num-pill {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 99px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .focus-statement {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .yes-no-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .yn-btn {
+            min-height: 54px;
+            border-radius: 12px;
+            border: 2px solid var(--border-strong);
+            background: #FFFFFF;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .yn-btn.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* Compact List Mode Card */
+        .list-item-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .list-item-card.answered-row {
+            background: #F9FDFD;
+            border-color: #CBE8E5;
+        }
+
+        .list-item-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .list-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--bg-subtle);
+            color: var(--text-body);
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .list-item-card.answered-row .list-num {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .list-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-top: 2px;
+        }
+
+        .list-yn-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .list-yn-btn {
+            min-width: 58px;
+            min-height: 40px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-strong);
+            background: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-body);
+        }
+
+        .list-yn-btn.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .missing-banner {
+            background: var(--tier-3-bg);
+            border: 1.5px solid #F59E0B;
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #92400E;
+        }
+
+        /* =========================================================
+           7. STEP 3: REPORT & PURE HTML/CSS COMPACT CHARTS
+           ========================================================= */
+        .report-header-box {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .report-header-box h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .report-header-box .rep-sub {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .report-header-box .rep-credit {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 12px;
+            border-radius: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 12.5px;
+            margin-bottom: 18px;
+        }
+
+        .meta-item span {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .meta-item strong {
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        /* Compact 115px Static Gauge + Official Summary Box */
+        .hero-summary {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .static-gauge {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin: 0 auto;
+        }
+
+        .static-gauge-inner {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .gauge-score {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .gauge-sub {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .official-box-wrap {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        /* 5-Tier Static Ruler */
+        .ruler-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .ruler-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .ruler-tier {
+            border-radius: 8px;
+            padding: 8px 6px;
+            text-align: center;
+            border: 1.5px solid var(--border-soft);
+            background: #FFFFFF;
+            font-size: 11.5px;
+        }
+
+        .ruler-tier .tier-range {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .ruler-tier .tier-name {
+            display: block;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* Smart Consistency Check */
+        .consistency-status {
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            border: 1.5px solid transparent;
+        }
+
+        .consistency-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .cons-card {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 12.5px;
+        }
+
+        .cons-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .cons-badge {
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* Pure HTML/CSS Compact Horizontal Bars */
+        .bar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bar-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 11px;
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+        }
+
+        .method-note {
+            margin-top: 12px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Positive Indicators Compact Grid (Score = 1) */
+        .pos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .pos-item {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-right: 3px solid var(--primary);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .pos-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* Signature Block */
+        .sig-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-top: 18px;
+        }
+
+        .sig-line {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-strong);
+            padding-top: 4px;
+            color: var(--text-muted);
+        }
+
+        .print-footer-credit {
+            text-align: center;
+            margin-top: 14px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-soft);
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Saved Cases Modal & Toast */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-panel {
+            background: #FFFFFF;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 440px;
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+        }
+
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 14px 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .saved-card {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .toast-box {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: var(--text-main);
+        }
+
+        .app-footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            border-top: 1px solid var(--border-soft);
+            background: #FFFFFF;
+        }
+
+        /* =========================================================
+           8. RESPONSIVE MOBILE BREAKPOINTS
+           ========================================================= */
+        @media (max-width: 640px) {
+            .card, .gate-card {
+                padding: 16px 14px;
+            }
+            .salawat-main {
+                font-size: 22px;
+            }
+            .focus-statement {
+                font-size: 17.5px;
+            }
+            .form-grid,
+            .meta-grid,
+            .consistency-grid,
+            .pos-grid,
+            .sig-grid {
+                grid-template-columns: 1fr;
+            }
+            .ruler-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .index-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .list-item-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .list-yn-group {
+                justify-content: flex-end;
+            }
+            .list-yn-btn {
+                flex: 1;
+            }
+        }
+
+        /* =========================================================
+           9. DEDICATED PROFESSIONAL A4 PRINT LAYOUT
+           ========================================================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 11mm;
+            }
+
+            html, body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                font-size: 9.8pt !important;
+                line-height: 1.45 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            .app-main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .card {
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+                padding: 13px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                margin-bottom: 10px !important;
+            }
+
+            .meta-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+
+            .ruler-grid {
+                grid-template-columns: repeat(5, 1fr) !important;
+            }
+
+            .consistency-grid,
+            .pos-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .sig-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+
+            .print-page-break {
+                break-before: page !important;
+                page-break-before: always !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         SMART OPENING GATE («صلِّ على محمد وآل محمد»)
+         ========================================================= -->
+    <section id="gate-screen" class="gate-screen no-print">
+        <div class="gate-card">
+            <div class="gate-top-pill">مقياس تايلور للقلق الصريح (TMAS)</div>
+
+            <div class="salawat-frame">
+                <div class="salawat-inner-border">
+                    <div class="salawat-main">صلِّ على محمد وآل محمد</div>
+                    <div class="salawat-sub">اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آل محمد</div>
+                </div>
+            </div>
+
+            <!-- Interactive Salawat Counter (Stored in localStorage) -->
+            <div class="salawat-counter-row">
+                <button type="button" class="salawat-btn" onclick="incrementSalawat()">
+                    <span>صلِّ على محمد وآل محمد</span>
+                </button>
+                <div class="salawat-count-box">
+                    <span>عداد الصلوات:</span>
+                    <span id="salawat-count-val" class="salawat-count-num">0</span>
+                </div>
+            </div>
+
+            <!-- Calm Psychological Preparation Tip -->
+            <div class="calm-tip-box">
+                خذ نفساً عميقاً وهادئاً، وتوكل على الله، ثم أجب بصدق عما تشعر به فعلياً.
+            </div>
+
+            <!-- Enter Button -->
+            <button type="button" class="gate-enter-btn" onclick="enterApplication()">
+                صلّيتُ على محمد وآل محمد — الدخول إلى المقياس ←
+            </button>
+
+            <!-- Gate Footer: Saved Cases & Designer Credit -->
+            <div class="gate-secondary-row">
+                <button type="button" class="saved-trigger" onclick="openSavedModal()">
+                    <span>الحالات المحفوظة</span>
+                    <span id="gate-saved-count" class="saved-badge">0</span>
+                </button>
+
+                <div class="designer-credit-pill">
+                    تصميم التطبيق: أخصائي التخاطب عمرو الجمل
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN APPLICATION SHELL (Steps 1 – 3)
+         ========================================================= -->
+    <div id="app-shell" class="hidden" style="flex:1; display:flex; flex-direction:column;">
+
+        <!-- Top Sticky Header (Hidden on Print) -->
+        <header class="app-header no-print">
+            <div class="header-inner">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">ت</div>
+                    <div>
+                        <div class="brand-title">مقياس تايلور للقلق الصريح</div>
+                        <div class="brand-designer">تصميم التطبيق: أخصائي التخاطب عمرو الجمل</div>
+                    </div>
+                </div>
+
+                <button type="button" class="saved-trigger" onclick="openSavedModal()">
+                    <span>الحالات المحفوظة</span>
+                    <span id="header-saved-count" class="saved-badge">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Fixed 3-Step Stepper (Hidden on Print) -->
+        <nav class="stepper-bar no-print" aria-label="خطوات المقياس">
+            <div class="stepper-inner">
+                <button type="button" id="stepper-1" class="step-btn active" onclick="goToStep(1)">
+                    <span class="step-num">1</span>
+                    <span>البيانات والتعريف</span>
+                </button>
+                <button type="button" id="stepper-2" class="step-btn" onclick="goToStep(2)">
+                    <span class="step-num">2</span>
+                    <span>تطبيق البنود (50)</span>
+                </button>
+                <button type="button" id="stepper-3" class="step-btn" onclick="goToStep(3)">
+                    <span class="step-num">3</span>
+                    <span>النتيجة والتقرير</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Centered Main Column -->
+        <main class="app-main">
+
+            <!-- =================================================
+                 STEP 1: البيانات الأساسية والتعريف
+                 ================================================= -->
+            <section id="step-1" class="stack-lg no-print">
+                <div class="card">
+                    <!-- Verbatim Paper Definition Card -->
+                    <div class="info-panel">
+                        <h2>مقياس تايلور للقلق الصريح</h2>
+                        <div class="author-sub">إعداد: د. جانيت تايلور</div>
+                        <p><strong>تعريف القلق:</strong> يعرف القلق بأنه انفعال مركب من الخوف وتوقع الشر والخطر أو العقاب.</p>
+                        <p><strong>نبذة عن المقياس:</strong> مشتق من اختبار مينسوتا للشخصية المتعدد الأوجه، ويتكون المقياس من (50) عبارة تقيس القلق الصريح، ويُطبق على الأشخاص البالغين من (10) سنوات فأكثر.</p>
+                    </div>
+
+                    <!-- Case Information Form -->
+                    <div class="section-title">بيانات الحالة</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="case-name">الاسم</label>
+                            <input type="text" id="case-name" class="form-control" placeholder="أدخل اسم المفحوص">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="case-age">العمر (بالسنوات)</label>
+                            <input type="number" id="case-age" class="form-control" min="1" max="120" placeholder="مثال: 22" oninput="checkAgeWarning()">
+                            <div id="age-warning-box" class="age-warning hidden">
+                                تنبيه ذكي: العمر المدخل أقل من 10 سنوات، والمقياس مقنن للأشخاص البالغين من (10) سنوات فأكثر.
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>الجنس</label>
+                            <div class="gender-grid">
+                                <button type="button" id="gender-male" class="gender-btn" onclick="setGender('ذكر')">ذكر</button>
+                                <button type="button" id="gender-female" class="gender-btn" onclick="setGender('أنثى')">أنثى</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="case-date">تاريخ التطبيق</label>
+                            <input type="date" id="case-date" class="form-control">
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="case-examiner">اسم الفاحص / الأخصائي (اختياري)</label>
+                            <input type="text" id="case-examiner" class="form-control" placeholder="مثال: أخصائي التخاطب عمرو الجمل">
+                        </div>
+                    </div>
+
+                    <!-- Official 5-Tier Classification Table -->
+                    <div class="section-title">جدول التصنيف الرسمي للدرجات</div>
+                    <div class="table-wrap" style="margin-bottom:20px;">
+                        <table class="clinical-table">
+                            <thead>
+                                <tr>
+                                    <th>الدرجة</th>
+                                    <th>التصنيف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>0 – 16</strong></td><td><span class="dot" style="background:var(--tier-1);"></span>قلق منخفض جداً</td></tr>
+                                <tr><td><strong>17 – 19</strong></td><td><span class="dot" style="background:var(--tier-2);"></span>قلق منخفض (طبيعي)</td></tr>
+                                <tr><td><strong>20 – 24</strong></td><td><span class="dot" style="background:var(--tier-3);"></span>قلق متوسط</td></tr>
+                                <tr><td><strong>25 – 29</strong></td><td><span class="dot" style="background:var(--tier-4);"></span>قلق فوق المتوسط</td></tr>
+                                <tr><td><strong>30 فما فوق</strong></td><td><span class="dot" style="background:var(--tier-5);"></span>قلق مرتفع</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Step 1 Actions -->
+                    <div class="actions-row">
+                        <div class="actions-group">
+                            <button type="button" class="btn btn-soft" onclick="fillDemoCase()">تعبئة تجريبية سريعة</button>
+                            <button type="button" class="btn btn-outline" onclick="openSavedModal()">الحالات المحفوظة</button>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="goToStep(2)">بدء المقياس ←</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 STEP 2: تطبيق العبارات الـ 50 الحرفية
+                 ================================================= -->
+            <section id="step-2" class="hidden stack-md no-print">
+
+                <!-- Top Progress & Mode Switcher Card -->
+                <div class="card">
+                    <div class="actions-row">
+                        <div style="font-size:13.5px; font-weight:800; color:var(--text-main);">
+                            <span id="q-counter-label">العبارة 1 من 50</span>
+                            <span style="color:#CBD5E1; margin:0 6px;">|</span>
+                            <span>المُجاب عنه: <strong id="answered-count-label" style="color:var(--primary);">0</strong> / 50</span>
+                        </div>
+
+                        <div class="actions-group">
+                            <div class="mode-switch">
+                                <button type="button" id="view-btn-focus" class="mode-tab active" onclick="setViewMode('focus')">عبارة بعبارة</button>
+                                <button type="button" id="view-btn-list" class="mode-tab" onclick="setViewMode('list')">القائمة الكاملة</button>
+                            </div>
+                            <button type="button" id="index-toggle-btn" class="index-toggle-btn" onclick="toggleIndexGrid()">فهرس الأرقام (1–50)</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="q-progress-fill" class="progress-fill" style="width:0%;"></div>
+                    </div>
+
+                    <!-- Quick 1–50 Numeric Index (Collapsible) -->
+                    <div id="quick-index-grid" class="index-grid hidden"></div>
+                </div>
+
+                <!-- Dynamic Questions Render Area -->
+                <div id="questions-area" class="stack-md"></div>
+
+                <!-- Missing Items Validation Banner -->
+                <div id="missing-banner" class="missing-banner hidden">
+                    <span id="missing-banner-text"></span>
+                    <button type="button" class="btn btn-primary" style="min-height:36px; padding:6px 12px; font-size:12.5px;" onclick="jumpToFirstMissing()">الانتقال لأول عبارة ناقصة</button>
+                </div>
+
+                <!-- Bottom Navigation Bar -->
+                <div class="card" style="padding:12px 16px;">
+                    <div class="actions-row">
+                        <button type="button" id="btn-prev-q" class="btn btn-outline" onclick="prevQuestion()">السابق</button>
+                        <button type="button" id="btn-next-q" class="btn btn-primary" onclick="nextQuestion()">التالي ←</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 STEP 3: التقرير الإكلينيكي الشامل + الطباعة A4
+                 ================================================= -->
+            <section id="step-3" class="hidden stack-lg">
+
+                <!-- Actions Toolbar (Hidden on Print) -->
+                <div class="card no-print" style="padding:14px 16px;">
+                    <div class="actions-row" style="margin-bottom:10px;">
+                        <div class="actions-group">
+                            <button type="button" class="btn btn-primary" onclick="printReport()">طباعة التقرير / حفظ PDF</button>
+                            <button type="button" class="btn btn-soft" onclick="saveCurrentCase()">حفظ الحالة في السجل</button>
+                        </div>
+                        <div class="actions-group">
+                            <button type="button" class="btn btn-outline" onclick="goToStep(2)">تعديل الإجابات</button>
+                            <button type="button" class="btn btn-danger-outline" onclick="startNewCase()">تقييم جديد</button>
+                        </div>
+                    </div>
+                    <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--text-body); cursor:pointer;">
+                        <input type="checkbox" id="toggle-appendix-cb" checked onchange="toggleAppendixTable(this.checked)" style="width:16px; height:16px; accent-color:var(--primary);">
+                        <span>تضمين جدول الاستجابات الـ 50 في التقرير المطبوع</span>
+                    </label>
+                </div>
+
+                <!-- 1. Main Result Card: Official Header + Gauge + Summary Box + 5-Tier Ruler -->
+                <div class="card">
+                    <div class="report-header-box">
+                        <h2>تقرير مقياس تايلور للقلق الصريح (TMAS)</h2>
+                        <div class="rep-sub">Taylor Manifest Anxiety Scale — إعداد: د. جانيت تايلور</div>
+                        <div class="rep-credit">تصميم التطبيق: أخصائي التخاطب عمرو الجمل</div>
+                    </div>
+
+                    <div id="report-meta-grid" class="meta-grid"></div>
+
+                    <div class="hero-summary">
+                        <!-- Compact Static 115px CSS Conic-Gradient Gauge -->
+                        <div id="rep-gauge" class="static-gauge">
+                            <div class="static-gauge-inner">
+                                <div id="rep-score-num" class="gauge-score">0</div>
+                                <div class="gauge-sub">من 50</div>
+                            </div>
+                        </div>
+
+                        <!-- Official Form Summary Box (الاسم، الدرجة، التصنيف) -->
+                        <div class="official-box-wrap">
+                            <table class="clinical-table">
+                                <tbody>
+                                    <tr>
+                                        <th style="width:36%;">الاسم</th>
+                                        <td id="box-name" style="font-weight:800;">--</td>
+                                    </tr>
+                                    <tr>
+                                        <th>الدرجة</th>
+                                        <td id="box-score" style="font-weight:800; font-size:15px;">--</td>
+                                    </tr>
+                                    <tr>
+                                        <th>التصنيف</th>
+                                        <td id="box-class" style="font-weight:800; font-size:15px;">--</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 5-Tier Classification Ruler -->
+                    <div class="ruler-wrap">
+                        <div style="font-size:12.5px; font-weight:800; color:var(--text-body); margin-bottom:8px;">مسطرة التصنيف الرسمي للقلق الصريح:</div>
+                        <div id="severity-ruler" class="ruler-grid"></div>
+                    </div>
+                </div>
+
+                <!-- 2. Smart Consistency Check Card -->
+                <div class="card">
+                    <div class="section-title">فحص اتساق الإجابات الذكي (للأخصائي)</div>
+                    <p class="sub-note">تحليل تلقائي لأربعة أزواج منطقية متقابلة بين العبارات المباشرة والعكسية للتحقق من اتساق وموثوقية الاستجابات.</p>
+                    <div id="consistency-status-box" class="consistency-status"></div>
+                    <div id="consistency-pairs-grid" class="consistency-grid"></div>
+                </div>
+
+                <!-- 3. Direct vs Reverse & Yes/No Distribution Card (Pure HTML/CSS) -->
+                <div class="card">
+                    <div class="section-title">توزيع الدرجات على البنود المباشرة والعكسية</div>
+                    <div id="direct-reverse-bars" class="bar-list"></div>
+                </div>
+
+                <!-- 4. Descriptive Analysis of 4 Anxiety Manifestations (Pure HTML/CSS) -->
+                <div class="card">
+                    <div class="section-title">التحليل الوصفي لمظاهر القلق</div>
+                    <div id="clusters-bars" class="bar-list"></div>
+                    <div class="method-note">
+                        <strong>توضيح منهجي:</strong> هذه المجموعات الأربع هي تجميعات وصفية مساعدة للأخصائي لفهم طبيعة الأعراض الأبرز (مجموعها 50 بنداً بالضبط)، وليست مقاييس فرعية ذات درجات قطع منفصلة.
+                    </div>
+                </div>
+
+                <!-- 5. Positive Anxiety Indicators (Items scoring 1) -->
+                <div class="card">
+                    <div class="actions-row" style="margin-bottom:10px;">
+                        <div class="section-title" style="margin-bottom:0;">أبرز المؤشرات الإيجابية المسجّلة (البنود الحاصلة على درجة 1)</div>
+                        <span id="pos-count-badge" style="font-size:12px; font-weight:800; padding:3px 10px; border-radius:99px; background:var(--primary-light); color:var(--primary);">0 بند</span>
+                    </div>
+                    <div id="positive-items-grid" class="pos-grid"></div>
+                </div>
+
+                <!-- 6. Editable Clinical Notes & Recommendations -->
+                <div class="card">
+                    <div class="actions-row" style="margin-bottom:10px;">
+                        <div class="section-title" style="margin-bottom:0;">الملاحظات الإكلينيكية والتوصيات الإرشادية</div>
+                        <button type="button" class="btn btn-soft no-print" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="regenerateNotes()">إعادة التوليد التلقائي</button>
+                    </div>
+                    <textarea id="clinical-notes-input" rows="9" class="form-control no-print" oninput="syncPrintNotes()"></textarea>
+                    <div id="clinical-notes-print" class="print-only" style="white-space:pre-wrap; font-size:9.8pt; line-height:1.65; color:#0F172A;"></div>
+                    <div class="method-note" style="margin-top:10px;">
+                        <strong>تنويه مهني:</strong> يُعد مقياس تايلور للقلق الصريح أداة تقييم وفحص مساعدة، ويعود التشخيص الإكلينيكي النهائي ووضع الخطة العلاجية للأخصائي أو الطبيب المختص بعد المقابلة الشاملة.
+                    </div>
+                </div>
+
+                <!-- 7. Optional 50-Item Full Responses Table (For Print) -->
+                <div id="appendix-50-card" class="card print-page-break">
+                    <div class="section-title">جدول الاستجابات الـ 50 التفصيلي</div>
+                    <div class="table-wrap">
+                        <table class="clinical-table" style="font-size:11.5px;">
+                            <thead>
+                                <tr>
+                                    <th style="width:36px;">م</th>
+                                    <th class="text-right">العبارة</th>
+                                    <th style="width:68px;">النوع</th>
+                                    <th style="width:56px;">الإجابة</th>
+                                    <th style="width:52px;">الدرجة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appendix-50-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 8. Specialist Signature & Official Print Footer -->
+                <div class="card">
+                    <div style="font-size:13.5px; font-weight:800; color:var(--text-main);">اعتماد وتوقيع الأخصائي / الفاحص</div>
+                    <div class="sig-grid">
+                        <div>
+                            <div>اسم الفاحص / الأخصائي</div>
+                            <div id="sig-examiner-name" class="sig-line"></div>
+                        </div>
+                        <div>
+                            <div>التوقيع والختم</div>
+                            <div class="sig-line"></div>
+                        </div>
+                        <div>
+                            <div>التاريخ</div>
+                            <div id="sig-date-val" class="sig-line"></div>
+                        </div>
+                    </div>
+                    <div class="print-footer-credit">
+                        مقياس تايلور للقلق الصريح — تصميم التطبيق: أخصائي التخاطب عمرو الجمل
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Persistent Footer (Hidden on Print) -->
+        <footer class="app-footer no-print">
+            مقياس تايلور للقلق الصريح • تصميم التطبيق: أخصائي التخاطب عمرو الجمل
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         SAVED CASES MODAL (localStorage)
+         ========================================================= -->
+    <div id="saved-modal" class="modal-backdrop hidden no-print" onclick="closeSavedModal()">
+        <div class="modal-panel" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <strong style="font-size:15px;">الحالات المحفوظة محلياً</strong>
+                <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px;" onclick="closeSavedModal()">✕</button>
+            </div>
+            <div id="saved-cases-list" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Static Toast Box -->
+    <div id="toast-box" class="toast-box no-print"></div>
+
+    <!-- =========================================================
+         VANILLA JAVASCRIPT (ZERO EXTERNAL LIBRARIES)
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. EXACT 50 VERBATIM STATEMENTS & SCORING KEY
+           --------------------------------------------------------- */
+        const REVERSE_ITEMS = new Set([3, 13, 17, 20, 22, 29, 32, 38, 48, 50]);
+
+        const TAYLOR_ITEMS = [
+            { id: 1, text: 'نومي مضطرب ومتقطع' },
+            { id: 2, text: 'مرت بي أوقات لم أستطع خلالها النوم بسبب القلق' },
+            { id: 3, text: 'مخاوفي قليلة جداً بالمقارنة بأصدقائي' },
+            { id: 4, text: 'أعتقد أنني أكثر عصبية من معظم الناس' },
+            { id: 5, text: 'تنتابني أحلام مزعجة (أو كوابيس) كل عدة ليالي' },
+            { id: 6, text: 'لدي متاعب أحياناً في معدتي' },
+            { id: 7, text: 'غالباً ما ألاحظ أن يداي ترتجفان عندما أحاول القيام بعمل ما' },
+            { id: 8, text: 'أعاني أحياناً من نوبات إسهال' },
+            { id: 9, text: 'تثير قلقي أمور العمل والعمال' },
+            { id: 10, text: 'تصيبني نوبات من الغثيان (غمامات النفس)' },
+            { id: 11, text: 'كثيراً ما أخشى أن يحمر وجهي خجلاً' },
+            { id: 12, text: 'أشعر بجوع في كل الأوقات تقريباً' },
+            { id: 13, text: 'أثق في نفسي كثيراً' },
+            { id: 14, text: 'أتعب بسرعة' },
+            { id: 15, text: 'يجعلني الانتظار عصبياً' },
+            { id: 16, text: 'أشعر بالإثارة لدرجة أن النوم يتعذر علي' },
+            { id: 17, text: 'عادةً ما أكون هادئاً' },
+            { id: 18, text: 'تمر بي فترات من عدم الاستقرار لدرجة أنني لا أستطيع الجلوس طويلاً في مقعدي' },
+            { id: 19, text: 'لا أشعر بالسعادة معظم الوقت' },
+            { id: 20, text: 'من السهل أن أركز ذهني في عمل ما' },
+            { id: 21, text: 'أشعر بالقلق على شيء ما، أو شخص ما، طوال الوقت تقريباً' },
+            { id: 22, text: 'لا أتهيب الأزمات والشدائد' },
+            { id: 23, text: 'أود أن أصبح سعيداً كما يبدو الآخرين' },
+            { id: 24, text: 'كثيراً ما أجد نفسي قلقاً على شيء ما' },
+            { id: 25, text: 'أشعر أحياناً وبشكل مؤكد أنه لا فائدة لي' },
+            { id: 26, text: 'أشعر أحياناً أنني أتمزق' },
+            { id: 27, text: 'أعرق بسهولة حتى في الأيام الباردة' },
+            { id: 28, text: 'الحياة صعبة بالنسبة لي في أغلب الأوقات' },
+            { id: 29, text: 'لا يقلقني ما يحتمل أن أقابله من سوء حظ' },
+            { id: 30, text: 'إنني حساس بدرجة غير عادية' },
+            { id: 31, text: 'لاحظت أن قلبي يخفق بشدة وأحياناً تتهيج نفسي' },
+            { id: 32, text: 'لا أبكي بسهولة' },
+            { id: 33, text: 'خشيت أشياء أو أشخاص أعرف أنهم لا يستطيعون إيذائي' },
+            { id: 34, text: 'لدي قابلية للتأثر بالأحداث تأثراً شديداً' },
+            { id: 35, text: 'كثيراً ما أصاب بصداع' },
+            { id: 36, text: 'لابد أن أعترف بأنني شعرت بالقلق على أشياء لا قيمة لها' },
+            { id: 37, text: 'لا أستطيع أن أركز تفكيري في شيء واحد' },
+            { id: 38, text: 'لا أرتبك بسهولة' },
+            { id: 39, text: 'أعتقد أحياناً أنني لا أصلح بالمرة' },
+            { id: 40, text: 'أنا شخص متوتر جداً' },
+            { id: 41, text: 'أرتبك أحياناً بدرجة تجعل العرق يتساقط مني بصورة تضايقني جداً' },
+            { id: 42, text: 'يحمر وجهي خجلاً بدرجة أكبر عندما أتحدث للآخرين' },
+            { id: 43, text: 'أنا أكثر حساسية من غالبية الناس' },
+            { id: 44, text: 'مرت بي أوقات شعرت خلالها بتراكم الصعاب بحيث لا أستطيع التغلب عليها' },
+            { id: 45, text: 'أكون متوتراً للغاية أثناء القيام بعمل ما' },
+            { id: 46, text: 'يداي وقدماي باردتان في العادة' },
+            { id: 47, text: 'أحياناً أحلم بأشياء أفضل الاحتفاظ بها لنفسي' },
+            { id: 48, text: 'لا تنقصني الثقة بالنفس' },
+            { id: 49, text: 'أصاب أحياناً بالإمساك' },
+            { id: 50, text: 'لا يحمر وجهي أبداً من الخجل' }
+        ];
+
+        const ANXIETY_TIERS = [
+            { id: 'vlow', min: 0, max: 16, range: '0 – 16', label: 'قلق منخفض جداً', color: '#0D9488', bg: '#F0FDFA' },
+            { id: 'low', min: 17, max: 19, range: '17 – 19', label: 'قلق منخفض (طبيعي)', color: '#16A34A', bg: '#F0FDF4' },
+            { id: 'mod', min: 20, max: 24, range: '20 – 24', label: 'قلق متوسط', color: '#D97706', bg: '#FFFBEB' },
+            { id: 'abv', min: 25, max: 29, range: '25 – 29', label: 'قلق فوق المتوسط', color: '#EA580C', bg: '#FFF7ED' },
+            { id: 'high', min: 30, max: 50, range: '30 فما فوق', label: 'قلق مرتفع', color: '#DC2626', bg: '#FEF2F2' }
+        ];
+
+        // Exact 4 Descriptive Clusters (12 + 5 + 18 + 15 = 50 items, zero overlap)
+        const DESCRIPTIVE_CLUSTERS = [
+            { key: 'somatic', name: 'الأعراض الجسدية والفسيولوجية', color: '#0F4C5C', items: [6, 7, 8, 10, 12, 14, 27, 31, 35, 41, 46, 49] },
+            { key: 'sleep', name: 'اضطرابات النوم والأحلام', color: '#4F46E5', items: [1, 2, 5, 16, 47] },
+            { key: 'cognitive', name: 'التوتر والقلق المعرفي والتركيز', color: '#D97706', items: [3, 4, 9, 15, 17, 18, 20, 21, 22, 24, 29, 33, 36, 37, 38, 40, 44, 45] },
+            { key: 'social', name: 'الحساسية الانفعالية والاجتماعية وتقدير الذات', color: '#0F766E', items: [11, 13, 19, 23, 25, 26, 28, 30, 32, 34, 39, 42, 43, 48, 50] }
+        ];
+
+        /* ---------------------------------------------------------
+           2. STATE & STORAGE KEYS
+           --------------------------------------------------------- */
+        const CASES_KEY = 'taylor_anxiety_cases_amr_elgamal_v1';
+        const SALAWAT_KEY = 'taylor_salawat_counter_v1';
+
+        const state = {
+            entered: false,
+            step: 1,
+            viewMode: 'focus', // 'focus' | 'list'
+            currentIndex: 0,   // 0..49
+            indexVisible: false,
+            gender: '',
+            answers: {},       // { 1: 'yes' | 'no', ..., 50: 'yes' | 'no' }
+            manualNotes: false
+        };
+
+        /* ---------------------------------------------------------
+           3. INITIALIZATION & SMART OPENING GATE
+           --------------------------------------------------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+            loadSalawatCounter();
+            updateSavedCount();
+        });
+
+        function loadSalawatCounter() {
+            const count = parseInt(localStorage.getItem(SALAWAT_KEY) || '0', 10) || 0;
+            document.getElementById('salawat-count-val').textContent = count;
+        }
+
+        function incrementSalawat() {
+            const cur = parseInt(localStorage.getItem(SALAWAT_KEY) || '0', 10) || 0;
+            const next = cur + 1;
+            localStorage.setItem(SALAWAT_KEY, String(next));
+            document.getElementById('salawat-count-val').textContent = next;
+            showToast('اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آل محمد', '#0F4C5C');
+        }
+
+        function enterApplication() {
+            const cur = parseInt(localStorage.getItem(SALAWAT_KEY) || '0', 10) || 0;
+            localStorage.setItem(SALAWAT_KEY, String(cur + 1));
+            document.getElementById('salawat-count-val').textContent = cur + 1;
+
+            state.entered = true;
+            document.getElementById('gate-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            goToStep(1);
+        }
+
+        function showToast(msg, bg = '#0F172A') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.style.background = bg;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2400);
+        }
+
+        function setGender(g) {
+            state.gender = g;
+            document.getElementById('gender-male').className = g === 'ذكر' ? 'gender-btn selected' : 'gender-btn';
+            document.getElementById('gender-female').className = g === 'أنثى' ? 'gender-btn selected' : 'gender-btn';
+        }
+
+        function checkAgeWarning() {
+            const raw = document.getElementById('case-age').value.trim();
+            const warn = document.getElementById('age-warning-box');
+            if (raw !== '' && Number(raw) > 0 && Number(raw) < 10) {
+                warn.classList.remove('hidden');
+            } else {
+                warn.classList.add('hidden');
+            }
+        }
+
+        /* ---------------------------------------------------------
+           4. STEPPER & NAVIGATION
+           --------------------------------------------------------- */
+        function goToStep(stepNum) {
+            if (!state.entered) {
+                state.entered = true;
+                document.getElementById('gate-screen').classList.add('hidden');
+                document.getElementById('app-shell').classList.remove('hidden');
+            }
+
+            if (stepNum === 3) {
+                const missing = getMissingItems();
+                if (missing.length > 0) {
+                    goToStep(2);
+                    showMissingBanner(missing);
+                    return;
+                }
+            }
+
+            state.step = stepNum;
+            [1, 2, 3].forEach(n => {
+                document.getElementById(`step-${n}`).classList.toggle('hidden', n !== stepNum);
+                document.getElementById(`stepper-${n}`).classList.toggle('active', n === stepNum);
+            });
+
+            if (stepNum === 2) renderStep2();
+            if (stepNum === 3) renderReport();
+            window.scrollTo(0, 0);
+        }
+
+        function getMissingItems() {
+            return TAYLOR_ITEMS.filter(item => state.answers[item.id] === undefined);
+        }
+
+        function showMissingBanner(missing) {
+            const b = document.getElementById('missing-banner');
+            const previewIds = missing.slice(0, 8).map(m => m.id).join('، ') + (missing.length > 8 ? ' ...' : '');
+            document.getElementById('missing-banner-text').textContent =
+                `يرجى الإجابة عن جميع العبارات الـ 50 قبل عرض التقرير (متبقي ${missing.length} عبارة: رقم ${previewIds}).`;
+            b.classList.remove('hidden');
+        }
+
+        function jumpToFirstMissing() {
+            const missing = getMissingItems();
+            if (!missing.length) return;
+            state.currentIndex = missing[0].id - 1;
+            document.getElementById('missing-banner').classList.add('hidden');
+            renderStep2();
+            if (state.viewMode === 'list') {
+                const el = document.getElementById(`list-row-${missing[0].id}`);
+                if (el) el.scrollIntoView();
+            }
+        }
+
+        /* ---------------------------------------------------------
+           5. STEP 2: RENDER 50 ITEMS (NO DIRECT/REVERSE HINTS SHOWN)
+           --------------------------------------------------------- */
+        function setViewMode(vm) {
+            state.viewMode = vm;
+            document.getElementById('view-btn-focus').classList.toggle('active', vm === 'focus');
+            document.getElementById('view-btn-list').classList.toggle('active', vm === 'list');
+            renderStep2();
+        }
+
+        function toggleIndexGrid() {
+            state.indexVisible = !state.indexVisible;
+            document.getElementById('quick-index-grid').classList.toggle('hidden', !state.indexVisible);
+        }
+
+        function jumpToItem(idx) {
+            state.currentIndex = idx;
+            renderStep2();
+            if (state.viewMode === 'list') {
+                const el = document.getElementById(`list-row-${idx + 1}`);
+                if (el) el.scrollIntoView();
+            }
+        }
+
+        function renderStep2() {
+            const answeredCount = Object.keys(state.answers).length;
+            document.getElementById('answered-count-label').textContent = answeredCount;
+            document.getElementById('q-progress-fill').style.width = `${(answeredCount / 50) * 100}%`;
+
+            if (answeredCount === 50) {
+                document.getElementById('missing-banner').classList.add('hidden');
+            }
+
+            // Render 1–50 index buttons
+            document.getElementById('quick-index-grid').innerHTML = TAYLOR_ITEMS.map((item, idx) => {
+                const isAns = state.answers[item.id] !== undefined;
+                const isCur = state.viewMode === 'focus' && idx === state.currentIndex;
+                const cls = isCur ? 'index-btn current' : isAns ? 'index-btn answered' : 'index-btn';
+                return `<button type="button" class="${cls}" onclick="jumpToItem(${idx})">${item.id}</button>`;
+            }).join('');
+
+            const area = document.getElementById('questions-area');
+
+            if (state.viewMode === 'focus') {
+                const item = TAYLOR_ITEMS[state.currentIndex];
+                const ans = state.answers[item.id];
+                document.getElementById('q-counter-label').textContent = `العبارة ${item.id} من 50`;
+
+                area.innerHTML = `
+                    <div class="card focus-card">
+                        <div class="focus-num-pill">العبارة رقم ${item.id} من 50</div>
+                        <div class="focus-statement">${escapeHtml(item.text)}</div>
+                        <div class="yes-no-grid">
+                            <button type="button" class="yn-btn ${ans === 'yes' ? 'selected' : ''}" onclick="selectAnswer(${item.id}, 'yes')">نعم</button>
+                            <button type="button" class="yn-btn ${ans === 'no' ? 'selected' : ''}" onclick="selectAnswer(${item.id}, 'no')">لا</button>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('btn-prev-q').disabled = state.currentIndex === 0;
+                document.getElementById('btn-next-q').textContent =
+                    (state.currentIndex === 49 || answeredCount === 50) ? 'عرض النتيجة والتقرير' : 'التالي ←';
+            } else {
+                document.getElementById('q-counter-label').textContent = 'وضع القائمة الكاملة (50 عبارة)';
+                area.innerHTML = TAYLOR_ITEMS.map(item => {
+                    const ans = state.answers[item.id];
+                    const isAns = ans !== undefined;
+                    return `
+                        <div id="list-row-${item.id}" class="list-item-card ${isAns ? 'answered-row' : ''}">
+                            <div class="list-item-left">
+                                <span class="list-num">${item.id}</span>
+                                <span class="list-text">${escapeHtml(item.text)}</span>
+                            </div>
+                            <div class="list-yn-group">
+                                <button type="button" class="list-yn-btn ${ans === 'yes' ? 'selected' : ''}" onclick="selectAnswer(${item.id}, 'yes')">نعم</button>
+                                <button type="button" class="list-yn-btn ${ans === 'no' ? 'selected' : ''}" onclick="selectAnswer(${item.id}, 'no')">لا</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('btn-prev-q').disabled = true;
+                document.getElementById('btn-next-q').textContent = 'عرض النتيجة والتقرير';
+            }
+        }
+
+        function selectAnswer(itemId, val) {
+            state.answers[itemId] = val;
+            state.manualNotes = false;
+            if (state.viewMode === 'focus' && state.currentIndex < 49) {
+                state.currentIndex++;
+            }
+            renderStep2();
+        }
+
+        function prevQuestion() {
+            if (state.viewMode === 'focus' && state.currentIndex > 0) {
+                state.currentIndex--;
+                renderStep2();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function nextQuestion() {
+            const answeredCount = Object.keys(state.answers).length;
+            if (state.viewMode === 'focus' && state.currentIndex < 49 && answeredCount < 50) {
+                state.currentIndex++;
+                renderStep2();
+                window.scrollTo(0, 0);
+            } else {
+                const missing = getMissingItems();
+                if (missing.length > 0) {
+                    showMissingBanner(missing);
+                } else {
+                    goToStep(3);
+                }
+            }
+        }
+
+        /* ---------------------------------------------------------
+           6. EXACT SCORING ENGINE & SMART CONSISTENCY CHECKER
+           --------------------------------------------------------- */
+        function scoreItem(id, ans) {
+            const isRev = REVERSE_ITEMS.has(id);
+            if (isRev) {
+                return ans === 'no' ? 1 : 0;
+            }
+            return ans === 'yes' ? 1 : 0;
+        }
+
+        function computeResults() {
+            const details = TAYLOR_ITEMS.map(item => {
+                const ans = state.answers[item.id] || 'no';
+                const isRev = REVERSE_ITEMS.has(item.id);
+                const score = scoreItem(item.id, ans);
+                return { id: item.id, text: item.text, isRev, ans, score };
+            });
+
+            const total = details.reduce((s, d) => s + d.score, 0);
+            const pct = Math.round((total / 50) * 100);
+            const tier = ANXIETY_TIERS.find(t => total >= t.min && total <= t.max) || ANXIETY_TIERS[4];
+
+            const directScore = details.filter(d => !d.isRev).reduce((s, d) => s + d.score, 0);
+            const reverseScore = details.filter(d => d.isRev).reduce((s, d) => s + d.score, 0);
+            const yesCount = details.filter(d => d.ans === 'yes').length;
+            const noCount = details.filter(d => d.ans === 'no').length;
+
+            const clusters = DESCRIPTIVE_CLUSTERS.map(cl => {
+                const raw = cl.items.reduce((s, id) => s + details[id - 1].score, 0);
+                const max = cl.items.length;
+                const cpct = Math.round((raw / max) * 100);
+                return { ...cl, raw, max, pct: cpct };
+            });
+
+            const positiveItems = details.filter(d => d.score === 1);
+
+            // Smart Consistency Check across 4 opposing logical pairs
+            const a = state.answers;
+            const pairs = [
+                {
+                    title: 'زوج الخجل واحمرار الوجه (11 و42 مقابل 50)',
+                    conflict: (a[11] === 'yes' || a[42] === 'yes') && a[50] === 'yes',
+                    detail: (a[11] === 'yes' || a[42] === 'yes') && a[50] === 'yes'
+                        ? 'أجاب بـ «نعم» على الخجل/احمرار الوجه (بند 11 أو 42) وبـ «نعم» أيضاً على «لا يحمر وجهي أبداً من الخجل» (بند 50).'
+                        : 'الاستجابات حول الخجل واحمرار الوجه متسقة منطقياً.'
+                },
+                {
+                    title: 'زوج الثقة بالنفس (بند 13 مقابل 48)',
+                    conflict: a[13] !== a[48],
+                    detail: a[13] !== a[48]
+                        ? `اختلفت الإجابة بين «أثق في نفسي كثيراً» (${a[13] === 'yes' ? 'نعم' : 'لا'}) و«لا تنقصني الثقة بالنفس» (${a[48] === 'yes' ? 'نعم' : 'لا'}).`
+                        : 'الاستجابات حول الثقة بالنفس متطابقة ومتسقة.'
+                },
+                {
+                    title: 'زوج التركيز الذهني (بند 20 مقابل 37)',
+                    conflict: a[20] === 'yes' && a[37] === 'yes',
+                    detail: a[20] === 'yes' && a[37] === 'yes'
+                        ? 'أجاب بـ «نعم» على سهولة التركيز (بند 20) وبـ «نعم» أيضاً على عدم القدرة على التركيز (بند 37).'
+                        : 'الاستجابات حول القدرة على التركيز متسقة منطقياً.'
+                },
+                {
+                    title: 'زوج الهدوء والتوتر (بند 4 و40 مقابل 17)',
+                    conflict: (a[4] === 'yes' || a[40] === 'yes') && a[17] === 'yes',
+                    detail: (a[4] === 'yes' || a[40] === 'yes') && a[17] === 'yes'
+                        ? 'أجاب بـ «نعم» على العصبية أو التوتر الشديد (بند 4 أو 40) وبـ «نعم» أيضاً على «عادةً ما أكون هادئاً» (بند 17).'
+                        : 'الاستجابات حول الهدوء والتوتر متسقة منطقياً.'
+                }
+            ];
+            const conflictCount = pairs.filter(p => p.conflict).length;
+
+            return { details, total, pct, tier, directScore, reverseScore, yesCount, noCount, clusters, positiveItems, pairs, conflictCount };
+        }
+
+        function getCaseInfo() {
+            const ageVal = document.getElementById('case-age').value.trim();
+            return {
+                name: document.getElementById('case-name').value.trim() || 'غير محدد',
+                age: ageVal ? `${ageVal} سنة` : 'غير محدد',
+                ageNum: ageVal ? Number(ageVal) : null,
+                gender: state.gender || 'غير محدد',
+                date: document.getElementById('case-date').value || new Date().toISOString().split('T')[0],
+                examiner: document.getElementById('case-examiner').value.trim() || 'أخصائي التخاطب عمرو الجمل'
+            };
+        }
+
+        /* ---------------------------------------------------------
+           7. STEP 3: RENDER FULL REPORT (PURE HTML/CSS CHARTS)
+           --------------------------------------------------------- */
+        function renderReport() {
+            const info = getCaseInfo();
+            const res = computeResults();
+
+            // Meta Info Grid
+            document.getElementById('report-meta-grid').innerHTML = `
+                <div class="meta-item"><span>الاسم:</span> <strong>${escapeHtml(info.name)}</strong></div>
+                <div class="meta-item"><span>العمر:</span> <strong>${escapeHtml(info.age)}</strong></div>
+                <div class="meta-item"><span>الجنس:</span> <strong>${escapeHtml(info.gender)}</strong></div>
+                <div class="meta-item"><span>تاريخ التطبيق:</span> <strong>${escapeHtml(info.date)}</strong></div>
+                <div class="meta-item" style="grid-column: span 2;"><span>الفاحص / الأخصائي:</span> <strong>${escapeHtml(info.examiner)}</strong></div>
+            `;
+
+            // 1) Compact Static Gauge (115px CSS conic-gradient)
+            const deg = Math.round((res.total / 50) * 360);
+            document.getElementById('rep-gauge').style.background =
+                `conic-gradient(${res.tier.color} 0deg ${deg}deg, #E2E8F0 ${deg}deg 360deg)`;
+            document.getElementById('rep-score-num').textContent = res.total;
+            document.getElementById('rep-score-num').style.color = res.tier.color;
+
+            // Official Summary Box
+            document.getElementById('box-name').textContent = info.name;
+            document.getElementById('box-score').textContent = `${res.total} من 50 (${res.pct}%)`;
+            document.getElementById('box-score').style.color = res.tier.color;
+            document.getElementById('box-class').textContent = res.tier.label;
+            document.getElementById('box-class').style.color = res.tier.color;
+
+            // 5-Tier Classification Ruler
+            document.getElementById('severity-ruler').innerHTML = ANXIETY_TIERS.map(t => {
+                const isAct = t.id === res.tier.id;
+                return `
+                    <div class="ruler-tier" style="${isAct ? `border-color:${t.color}; border-width:2px; background:${t.bg}; color:${t.color};` : ''}">
+                        <span class="tier-range">${t.range}</span>
+                        <span class="tier-name" style="${isAct ? `color:${t.color}; font-weight:800;` : ''}">${t.label}${isAct ? ' ✓' : ''}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // 2) Smart Consistency Check
+            const statusBox = document.getElementById('consistency-status-box');
+            if (res.conflictCount === 0) {
+                statusBox.style.background = '#F0FDF4';
+                statusBox.style.borderColor = '#86EFAC';
+                statusBox.style.color = '#166534';
+                statusBox.textContent = 'حالة الاتساق: إجابات متسقة وموثوقة (لم يُرصد أي تعارض منطقي في الأزواج الأربعة).';
+            } else {
+                statusBox.style.background = '#FFFBEB';
+                statusBox.style.borderColor = '#F59E0B';
+                statusBox.style.color = '#92400E';
+                statusBox.textContent = `تنبيه للأخصائي: تم رصد (${res.conflictCount}) تعارض منطقي بين عبارات متقابلة؛ يُوصى بمراجعة هذه البنود شفوياً مع المفحوص للتحقق من فهمه الدقيق لها.`;
+            }
+
+            document.getElementById('consistency-pairs-grid').innerHTML = res.pairs.map(p => `
+                <div class="cons-card" style="${p.conflict ? 'border-color:#FCD34D; background:#FFFDF5;' : ''}">
+                    <div class="cons-head">
+                        <span>${p.title}</span>
+                        <span class="cons-badge" style="${p.conflict ? 'background:#FEF3C7; color:#92400E;' : 'background:#DCFCE7; color:#166534;'}">${p.conflict ? 'تعارض' : 'متسق ✓'}</span>
+                    </div>
+                    <div style="color:var(--text-body);">${p.detail}</div>
+                </div>
+            `).join('');
+
+            // 3) Direct vs Reverse & Yes/No Distribution Bars (Pure HTML/CSS)
+            const directPct = Math.round((res.directScore / 40) * 100);
+            const revPct = Math.round((res.reverseScore / 10) * 100);
+            const yesPct = Math.round((res.yesCount / 50) * 100);
+            const noPct = Math.round((res.noCount / 50) * 100);
+
+            document.getElementById('direct-reverse-bars').innerHTML = `
+                <div>
+                    <div class="bar-head"><span>البنود المباشرة (40 بنداً — «نعم» = 1)</span><strong style="color:var(--primary);">${res.directScore} / 40 (${directPct}%)</strong></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${directPct}%; background:var(--primary);"></div></div>
+                </div>
+                <div>
+                    <div class="bar-head"><span>البنود العكسية (10 بنود — «لا» = 1)</span><strong style="color:#4F46E5;">${res.reverseScore} / 10 (${revPct}%)</strong></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${revPct}%; background:#4F46E5;"></div></div>
+                </div>
+                <div>
+                    <div class="bar-head"><span>إجمالي إجابات «نعم» مقابل «لا»</span><strong style="color:var(--text-body);">نعم: ${res.yesCount} (${yesPct}%) | لا: ${res.noCount} (${noPct}%)</strong></div>
+                    <div class="bar-track" style="display:flex;">
+                        <div style="width:${yesPct}%; height:100%; background:#0F766E;"></div>
+                        <div style="width:${noPct}%; height:100%; background:#94A3B8;"></div>
+                    </div>
+                </div>
+            `;
+
+            // 4) Descriptive Analysis of 4 Anxiety Manifestations (Pure HTML/CSS)
+            document.getElementById('clusters-bars').innerHTML = res.clusters.map(cl => `
+                <div>
+                    <div class="bar-head">
+                        <span style="color:${cl.color};">${cl.name} (${cl.max} بنداً)</span>
+                        <strong style="color:${cl.color};">${cl.raw} / ${cl.max} (${cl.pct}%)</strong>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:${cl.pct}%; background:${cl.color};"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // 5) Positive Indicators (Score = 1)
+            document.getElementById('pos-count-badge').textContent = `${res.positiveItems.length} بند`;
+            const posGrid = document.getElementById('positive-items-grid');
+            if (res.positiveItems.length === 0) {
+                posGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:12px; background:var(--bg-page); border-radius:10px; font-size:13px; color:var(--text-muted); font-weight:700;">لم تُسجّل أي بنود حاصلة على درجة (1) في هذا التقييم.</div>`;
+            } else {
+                posGrid.innerHTML = res.positiveItems.map(it => `
+                    <div class="pos-item">
+                        <span><strong>${it.id}.</strong> ${escapeHtml(it.text)}</span>
+                        <span class="pos-tag">${it.isRev ? 'عكسي: لا' : 'مباشر: نعم'}</span>
+                    </div>
+                `).join('');
+            }
+
+            // 6) Editable Auto Clinical Notes
+            const notesEl = document.getElementById('clinical-notes-input');
+            if (!state.manualNotes || !notesEl.value.trim()) {
+                notesEl.value = generateClinicalNotes(info, res);
+            }
+            syncPrintNotes();
+
+            // 7) Full 50-Item Table
+            document.getElementById('appendix-50-tbody').innerHTML = res.details.map(d => `
+                <tr style="${d.score === 1 ? 'background:#F8FBFC;' : ''}">
+                    <td style="font-weight:800;">${d.id}</td>
+                    <td class="text-right" style="font-weight:600;">${escapeHtml(d.text)}</td>
+                    <td style="font-weight:700; color:${d.isRev ? '#4F46E5' : '#64748B'};">${d.isRev ? 'عكسي' : 'مباشر'}</td>
+                    <td style="font-weight:800;">${d.ans === 'yes' ? 'نعم' : 'لا'}</td>
+                    <td style="font-weight:800; color:${d.score === 1 ? '#0F4C5C' : '#94A3B8'};">${d.score}</td>
+                </tr>
+            `).join('');
+
+            // 8) Signature placeholders
+            document.getElementById('sig-examiner-name').textContent = info.examiner;
+            document.getElementById('sig-date-val').textContent = info.date;
+        }
+
+        function generateClinicalNotes(info, res) {
+            const topCluster = [...res.clusters].sort((a, b) => b.pct - a.pct)[0];
+            const lines = [];
+            lines.push(`ملخص نتائج التقييم:`);
+            lines.push(`بتطبيق مقياس تايلور للقلق الصريح على المفحوص (${info.name}) بتاريخ (${info.date})، بلغت الدرجة الكلية (${res.total} من 50) بنسبة (${res.pct}%)، وتقع النتيجة ضمن فئة التصنيف الرسمي: [${res.tier.label}].`);
+            lines.push(`وبمراجعة التوزيع الوصفي لمظاهر القلق، برز مظهر (${topCluster.name}) كأعلى المجالات ظهوراً بواقع (${topCluster.raw} من ${topCluster.max}) بنسبة (${topCluster.pct}%).`);
+
+            if (info.ageNum !== null && info.ageNum < 10) {
+                lines.push(`• ملاحظة عمرية: يُراعى عند تفسير النتيجة أن عمر المفحوص أقل من 10 سنوات، بينما المقياس مقنن لعمر 10 سنوات فأكثر.`);
+            }
+            if (res.conflictCount > 0) {
+                lines.push(`• ملاحظة الاتساق: لوحظ وجود (${res.conflictCount}) تعارض منطقي في فحص الاتساق، ويُنصح بمراجعة البنود المتعارضة شفوياً مع المفحوص.`);
+            }
+
+            lines.push('');
+            lines.push(`التوصيات الإرشادية والعملية المقترحة:`);
+            if (res.total <= 19) {
+                lines.push(`1. تقع الدرجة ضمن المستوى المنخفض / الطبيعي للقلق الصريح؛ يُنصح بالاستمرار في العادات اليومية المتوازنة وتنظيم النوم والأنشطة الداعمة للاستقرار النفسي.`);
+            } else if (res.total <= 24) {
+                lines.push(`1. تشير النتيجة إلى مستوى «قلق متوسط»؛ يُوصى بتطبيق تمارين التنفس العميق والاسترخاء العضلي التدريجي، وتنظيم ضغوط العمل والحياة اليومية.`);
+                lines.push(`2. الاستفادة من جلسات الإرشاد النفسي لتنمية مهارات التعامل مع الأفكار المقلقة قبل تفاقمها.`);
+            } else {
+                lines.push(`1. تشير النتيجة إلى مستوى مرتفع من القلق الصريح (${res.tier.label})؛ يُوصى بإجراء مقابلة إكلينيكية شاملة مع أخصائي نفسي أو طبيب مختص لتحديد الأسباب الجذرية ووضع خطة تدخل علاجي معرفي سلوكي (CBT) مناسبة.`);
+                lines.push(`2. التركيز في الخطة الإرشادية على مهارات تهدئة الاستثارة الجسدية وتحسين جودة النوم وإعادة البناء المعرفي لمصادر التوتر.`);
+            }
+            return lines.join('\n');
+        }
+
+        function regenerateNotes() {
+            const info = getCaseInfo();
+            const res = computeResults();
+            state.manualNotes = false;
+            document.getElementById('clinical-notes-input').value = generateClinicalNotes(info, res);
+            syncPrintNotes();
+            showToast('تمت إعادة توليد الملاحظات التلقائية', '#0F4C5C');
+        }
+
+        function syncPrintNotes() {
+            document.getElementById('clinical-notes-print').textContent =
+                document.getElementById('clinical-notes-input').value;
+        }
+
+        function toggleAppendixTable(show) {
+            document.getElementById('appendix-50-card').classList.toggle('hidden', !show);
+        }
+
+        function printReport() {
+            syncPrintNotes();
+            window.print();
+        }
+
+        /* ---------------------------------------------------------
+           8. SAVED CASES MANAGEMENT (localStorage) & DEMO / RESET
+           --------------------------------------------------------- */
+        function getSavedCases() {
+            try { return JSON.parse(localStorage.getItem(CASES_KEY) || '[]'); }
+            catch { return []; }
+        }
+
+        function updateSavedCount() {
+            const count = getSavedCases().length;
+            document.getElementById('gate-saved-count').textContent = count;
+            document.getElementById('header-saved-count').textContent = count;
+        }
+
+        function saveCurrentCase() {
+            const info = getCaseInfo();
+            const res = computeResults();
+            const list = getSavedCases();
+
+            list.unshift({
+                id: Date.now(),
+                info,
+                answers: { ...state.answers },
+                notes: document.getElementById('clinical-notes-input').value,
+                total: res.total,
+                label: res.tier.label
+            });
+
+            localStorage.setItem(CASES_KEY, JSON.stringify(list));
+            updateSavedCount();
+            showToast(`تم حفظ حالة "${info.name}" في السجل بنجاح`, '#0F4C5C');
+        }
+
+        function openSavedModal() {
+            const list = getSavedCases();
+            const container = document.getElementById('saved-cases-list');
+
+            if (!list.length) {
+                container.innerHTML = `<div style="text-align:center; padding:28px 10px; color:var(--text-muted); font-size:13.5px; font-weight:700;">لا توجد حالات محفوظة في السجل حالياً</div>`;
+            } else {
+                container.innerHTML = list.map(c => `
+                    <div class="saved-card">
+                        <div class="actions-row" style="margin-bottom:8px;">
+                            <div>
+                                <div style="font-size:14px; font-weight:800;">${escapeHtml(c.info.name)}</div>
+                                <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.info.date)} • الدرجة: <strong>${c.total}/50</strong></div>
+                            </div>
+                            <span style="font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px; background:#FFFFFF; border:1px solid var(--border-soft);">${escapeHtml(c.label)}</span>
+                        </div>
+                        <div class="actions-group">
+                            <button type="button" class="btn btn-primary" style="flex:1; min-height:36px; padding:6px 10px; font-size:12px;" onclick="loadSavedCase(${c.id})">استرجاع</button>
+                            <button type="button" class="btn btn-danger-outline" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="deleteSavedCase(${c.id})">حذف</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('saved-modal').classList.remove('hidden');
+        }
+
+        function closeSavedModal() {
+            document.getElementById('saved-modal').classList.add('hidden');
+        }
+
+        function loadSavedCase(id) {
+            const rec = getSavedCases().find(c => c.id === id);
+            if (!rec) return;
+
+            document.getElementById('case-name').value = rec.info.name === 'غير محدد' ? '' : rec.info.name;
+            document.getElementById('case-age').value = rec.info.ageNum || '';
+            checkAgeWarning();
+            setGender(rec.info.gender === 'غير محدد' ? '' : rec.info.gender);
+            document.getElementById('case-date').value = rec.info.date;
+            document.getElementById('case-examiner').value = rec.info.examiner || '';
+
+            state.answers = { ...rec.answers };
+            document.getElementById('clinical-notes-input').value = rec.notes || '';
+            state.manualNotes = Boolean(rec.notes);
+
+            closeSavedModal();
+            showToast(`تم استرجاع حالة "${rec.info.name}"`, '#0F4C5C');
+            goToStep(3);
+        }
+
+        function deleteSavedCase(id) {
+            const updated = getSavedCases().filter(c => c.id !== id);
+            localStorage.setItem(CASES_KEY, JSON.stringify(updated));
+            updateSavedCount();
+            openSavedModal();
+            showToast('تم حذف الحالة من السجل');
+        }
+
+        function fillDemoCase() {
+            document.getElementById('case-name').value = 'حالة تجريبية رقم 101';
+            document.getElementById('case-age').value = '24';
+            checkAgeWarning();
+            setGender('ذكر');
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('case-examiner').value = 'أخصائي التخاطب عمرو الجمل';
+
+            // Realistic consistent moderate anxiety profile (Total = 22)
+            const yesSet = new Set([1, 2, 4, 6, 9, 11, 14, 15, 20, 21, 23, 24, 28, 30, 34, 35, 36, 40, 42, 44, 45, 48, 13, 22, 32]);
+            TAYLOR_ITEMS.forEach(item => {
+                state.answers[item.id] = yesSet.has(item.id) ? 'yes' : 'no';
+            });
+            state.manualNotes = false;
+            showToast('تمت التعبئة التجريبية للمعاينة', '#0F4C5C');
+            goToStep(3);
+        }
+
+        function startNewCase() {
+            document.getElementById('case-name').value = '';
+            document.getElementById('case-age').value = '';
+            document.getElementById('case-examiner').value = '';
+            document.getElementById('case-date').value = new Date().toISOString().split('T')[0];
+            checkAgeWarning();
+            setGender('');
+            state.answers = {};
+            state.currentIndex = 0;
+            state.manualNotes = false;
+            showToast('تم بدء تقييم جديد');
+            goToStep(1);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
